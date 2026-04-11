@@ -241,7 +241,7 @@ class SpectrumAnalyzer:
             "shapiro_p_value": float(shapiro_p),
             "mean_abs_residual": float(residuals.abs().mean()),
             "max_abs_residual": float(residuals.abs().max()),
-            "rmsd": float((residuals ** 2).mean()),
+            "rmsd": float(np.sqrt((residuals ** 2).mean())),
         }
 
         logger.info(
@@ -254,7 +254,7 @@ class SpectrumAnalyzer:
         """基于 Z-score 的异常值检测"""
         rd = self.master_df["rd_percent"]
         z_scores = stats.zscore(rd)
-        outlier_mask = z_scores > z_threshold
+        outlier_mask = np.abs(z_scores) > z_threshold
         outlier_indices = list(self.master_df.index[outlier_mask])
 
         if outlier_indices:
@@ -341,7 +341,7 @@ class SpectrumAnalyzer:
 
     def correlation_analysis(self) -> pd.DataFrame:
         """计算核心变量间的 Pearson 相关系数矩阵"""
-        cols = ["wavelength_um", "B_exp", "abs_residual", "temperature", "emissivity", "rd_percent"]
+        cols = ["wavelength_um", "B_exp", "B_calc", "temperature", "emissivity", "rd_percent"]
         corr = self.master_df[cols].corr().round(4)
         logger.info("相关性分析完成: %d × %d 矩阵", *corr.shape)
         return corr
