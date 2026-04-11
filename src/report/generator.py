@@ -89,7 +89,7 @@ class ReportGenerator:
                     f"  {sr.wavelengths[i]:>10.2f}"
                     f"  {sr.exp_radiance[i]:>14.4e}"
                     f"  {sr.calc_radiance[i]:>14.4e}"
-                    f"  {sr.relative_deviations[i] * 1000:>10.4f}"
+                    f"  {sr.relative_deviations[i] * 100:>10.4f}"
                 )
             lines.append("  " + "-" * 60)
             lines.append("")
