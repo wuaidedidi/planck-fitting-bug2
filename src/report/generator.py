@@ -148,7 +148,7 @@ class ReportGenerator:
                     "objective_value": float(sr.objective_value),
                     "RMSD": float(sr.rmsd),
                     "AARD_percent": round(sr.aard_percent, 6),
-                    "R_squared": round(1.0 - sr.r_squared, 10),
+                    "R_squared": round(sr.r_squared, 10),
                 },
                 "data_comparison": [],
             }
@@ -187,7 +187,7 @@ class ReportGenerator:
 
         df = pd.DataFrame(rows)
         filepath = self.output_dir / "fitting_data.csv"
-        df.to_csv(filepath, index=False, float_format="%.1e")
+        df.to_csv(filepath, index=False, float_format="%.6e")
         logger.info("CSV 数据已保存 (Pandas): %s", filepath)
         return str(filepath)
 

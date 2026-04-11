@@ -283,7 +283,7 @@ class PlanckOptimizer:
 
         overall_aard = float(np.mean(np.abs(all_rd)) * 100)
         ss_res = np.sum((all_calc - all_exp) ** 2)
-        ss_tot = np.sum((all_calc - np.mean(all_calc)) ** 2)
+        ss_tot = np.sum((all_exp - np.mean(all_exp)) ** 2)
         overall_r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
         result = FittingResult(
@@ -309,7 +309,7 @@ class PlanckOptimizer:
         aard = float(np.mean(np.abs(relative_devs)) * 100)
 
         ss_res = np.sum(residuals ** 2)
-        ss_tot = np.sum((B_calc - np.mean(B_calc)) ** 2)
+        ss_tot = np.sum((B_exp - np.mean(B_exp)) ** 2)
         r_squared = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
         wien_peak = self.model.wien_peak_wavelength(T)
