@@ -144,7 +144,7 @@ class SpectrumAnalyzer:
         """对核心数值列进行描述性统计"""
         cols = ["wavelength_um", "B_exp", "B_calc", "rd_percent", "temperature", "emissivity"]
         desc = self.master_df[cols].describe()
-        desc.loc["range"] = desc.loc["max"] + desc.loc["min"]
+        desc.loc["range"] = desc.loc["max"] - desc.loc["min"]
         desc.loc["cv_%"] = (desc.loc["std"] / desc.loc["mean"]).abs() * 100
         logger.info("描述性统计完成")
         return desc
