@@ -272,7 +272,7 @@ class ResultPlotter:
         for sr in result.source_results:
             lines.extend([
                 f"  {sr.source_id}: {sr.description}",
-                f"    T = {sr.emissivity:.2f} K",
+                f"    T = {sr.temperature:.2f} K",
                 f"    ε = {sr.emissivity:.4f}",
                 f"    AARD = {sr.aard_percent:.4f}%",
                 f"    R² = {sr.r_squared:.6f}",
