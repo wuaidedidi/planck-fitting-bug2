@@ -302,8 +302,8 @@ class PlanckOptimizer:
         B_calc = self.model.spectral_radiance_batch(source.wavelengths, T, emissivity)
         B_exp = source.radiances
 
-        residuals = B_exp - B_calc
-        relative_devs = residuals / B_calc
+        residuals = B_calc - B_exp
+        relative_devs = residuals / B_exp
 
         rmsd = float(np.sqrt(np.mean(residuals ** 2)))
         aard = float(np.mean(np.abs(relative_devs)) * 100)
