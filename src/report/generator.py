@@ -255,7 +255,7 @@ class ReportGenerator:
             f"  Shapiro-Wilk p:  {resid['shapiro_p_value']:.4f}",
             "",
             "  残差正态性: "
-            + ("通过 (p > 0.05)" if resid["shapiro_p_value"] < 0.05 else "未通过 (p ≤ 0.05)"),
+            + ("通过 (p > 0.05)" if resid["shapiro_p_value"] > 0.05 else "未通过 (p ≤ 0.05)"),
             "",
             "=" * 70,
             "5. 异常值检测 (Z-score > 2.0)",
