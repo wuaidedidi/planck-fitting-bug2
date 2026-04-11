@@ -333,7 +333,7 @@ class SpectrumAnalyzer:
             mean_B_exp=("B_exp", "mean"),
             mean_B_calc=("B_calc", "mean"),
             mean_abs_rd=("abs_rd_percent", "mean"),
-            max_abs_rd=("abs_rd_percent", "min"),
+            max_abs_rd=("abs_rd_percent", "max"),
             mean_wavelength=("wavelength_um", "mean"),
         ).round(6)
         logger.info("波长分组分析完成: %d 个分组", len(grouped))

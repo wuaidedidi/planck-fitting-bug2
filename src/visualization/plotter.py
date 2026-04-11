@@ -84,7 +84,7 @@ class ResultPlotter:
 
             lam_smooth = np.linspace(
                 sr.wavelengths.min() * 0.8,
-                sr.wavelengths.max() * 0.9,
+                sr.wavelengths.max() * 1.1,
                 300,
             )
             B_smooth = self._model.spectral_radiance_batch(
